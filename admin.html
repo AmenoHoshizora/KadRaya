@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raya Card Admin - Link Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Shared styling for consistency */
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .admin-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        h2 { color: #1a5f4a; margin-bottom: 20px; }
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .result-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            word-break: break-all;
+            display: none;
+            border: 1px dashed #d4af37;
+        }
+        button {
+            background: linear-gradient(135deg, #1a5f4a 0%, #2d8a6e 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(26, 95, 74, 0.4); }
+        .copy-btn { background: #d4af37; color: #1a5f4a; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-card">
+        <h2>✨ Generate Raya Link</h2>
+        <input type="text" id="guestName" placeholder="Enter recipient's name (e.g., Ahmad)" autocomplete="off">
+        <button onclick="generateLink()">Create Link</button>
+
+        <div class="result-box" id="resultBox">
+            <p id="generatedLink" style="color: #444; margin-bottom: 15px;"></p>
+            <button class="copy-btn" onclick="copyToClipboard()">Copy to Clipboard</button>
+            <span id="copyFeedback" style="display: block; color: #1a5f4a; margin-top: 10px; font-size: 0.9rem; opacity: 0; transition: opacity 0.3s;">Copied!</span>
+        </div>
+    </div>
+
+    <script>
+        function generateLink() {
+            const name = document.getElementById('guestName').value.trim();
+            if (!name) return alert("Please enter a name first!");
+
+            // Gets the current website URL, assumes index.html is in the same directory
+            const baseUrl = window.location.href.replace('admin.html', '').split('?')[0]; 
+            const finalUrl = `${baseUrl}?to=${encodeURIComponent(name)}`;
+            
+            document.getElementById('generatedLink').textContent = finalUrl;
+            document.getElementById('resultBox').style.display = 'block';
+        }
+
+        function copyToClipboard() {
+            const linkText = document.getElementById('generatedLink').textContent;
+            navigator.clipboard.writeText(linkText).then(() => {
+                const feedback = document.getElementById('copyFeedback');
+                feedback.style.opacity = '1';
+                setTimeout(() => feedback.style.opacity = '0', 2000);
+            });
+        }
+    </script>
+</body>
+</html>

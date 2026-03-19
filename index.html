@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Hari Raya Aidilfitri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            position: relative;
+        }
+
+        /* Animated Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating Ketupat Animation */
+        .ketupat {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .ketupat:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; animation-duration: 12s; }
+        .ketupat:nth-child(2) { top: 15%; right: 15%; animation-delay: 2s; animation-duration: 15s; }
+        .ketupat:nth-child(3) { top: 50%; left: 8%; animation-delay: 4s; animation-duration: 18s; }
+        .ketupat:nth-child(4) { bottom: 15%; right: 12%; animation-delay: 1s; animation-duration: 14s; }
+        .ketupat:nth-child(5) { top: 5%; left: 45%; animation-delay: 3s; animation-duration: 16s; }
+        .ketupat:nth-child(6) { bottom: 25%; left: 20%; animation-delay: 5s; animation-duration: 13s; }
+        .ketupat:nth-child(7) { top: 40%; right: 5%; animation-delay: 7s; animation-duration: 17s; }
+        .ketupat:nth-child(8) { bottom: 5%; left: 45%; animation-delay: 2.5s; animation-duration: 15s; }
+        .ketupat:nth-child(9) { top: 70%; right: 25%; animation-delay: 6s; animation-duration: 19s; }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Card Styling */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(212, 175, 55, 0.3),
+                inset 0 0 30px rgba(212, 175, 55, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #d4af37, #f4e5c2, #d4af37);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Islamic Pattern Border */
+        .islamic-border {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .moon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            color: #1a5f4a;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: #d4af37;
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Input Section */
+        .input-section {
+            margin: 30px 0;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .input-section.hidden {
+            display: none;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            transform: scale(1.02);
+        }
+
+        button {
+            background: linear-gradient(135deg, #1a5f4a 0%, #2d8a6e 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 95, 74, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 74, 0.6);
+            background: linear-gradient(135deg, #d4af37 0%, #f4e5c2 100%);
+            color: #1a5f4a;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Message Section */
+        .message-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .message-section.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .recipient-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* Update your existing personalized-message class to add white-space */
+        .personalized-message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(244, 229, 194, 0.1) 100%);
+            border-radius: 15px;
+            border-left: 4px solid #d4af37;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            white-space: pre-line; /* CRITICAL: This allows the Pantun line breaks to work */
+        }
+
+        .special-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37, #f4e5c2);
+            color: #1a5f4a;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        /* Decorative Elements */
+        .decoration {
+            margin: 20px 0;
+            font-size: 1.5rem;
+            color: #d4af37;
+            letter-spacing: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed; 
+            top: -20px;
+            width: 10px;
+            height: 10px;
+            background: #d4af37;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 5;
+            pointer-events: none; 
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .recipient-name {
+                font-size: 2.5rem;
+            }
+            
+            .moon {
+                font-size: 3rem;
+            }
+        }
+
+        /* Reset Button */
+        .reset-btn {
+            background: transparent;
+            border: 2px solid #1a5f4a;
+            color: #1a5f4a;
+            padding: 10px 25px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .reset-btn:hover {
+            background: #1a5f4a;
+            color: white;
+        }
+
+        /* Add this right at the bottom of your <style> tag */
+        .exporting * {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        /* 3D Card Flip Animation */
+        @keyframes flipCard {
+            0% { 
+                transform: perspective(1000px) rotateY(0) scale(1); 
+            }
+            50% { 
+                transform: perspective(1000px) rotateY(90deg) scale(1.05); 
+                box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+            }
+            100% { 
+                transform: perspective(1000px) rotateY(0) scale(1); 
+            }
+        }
+
+        .card.is-flipping {
+            animation: flipCard 1s ease-in-out forwards;
+            pointer-events: none; 
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" src="raya-song.mp3" loop preload="auto"></audio>    
+
+    <div class="bg-pattern"></div>
+    
+    <svg class="ketupat" viewBox="0 0 100 100" width="50" height="50">
+        <path fill="#2d8a6e" d="M50 10 L90 50 L50 90 L10 50 Z" />
+        <path fill="#f4e5c2" d="M50 10 L70 50 L50 90 L30 50 Z" />
+        <path fill="#d4af37" d="M10 50 L50 30 L90 50 L50 70 Z" />
+        <path fill="none" stroke="#1a5f4a" stroke-width="2" d="M50 10 L90 50 L50 90 L10 50 Z M30 30 L70 70 M30 70 L70 30" />
+    </svg>
+    <svg class="ketupat" viewBox="0 0 100 100" width="45" height="45">
+        <path fill="#d4af37" d="M80 50 A40 40 0 1 1 50 10 A30 30 0 0 0 80 50 Z" />
+        <polygon fill="#f4e5c2" points="75,20 80,30 90,30 82,37 85,47 75,40 65,47 68,37 60,30 70,30" />
+    </svg>
+    <svg class="ketupat" viewBox="0 0 100 100" width="35" height="35">
+        <path fill="#f4e5c2" d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z" />
+    </svg>
+
+    <svg class="ketupat" viewBox="0 0 100 100" width="40" height="40">
+        <path fill="#2d8a6e" d="M50 10 L90 50 L50 90 L10 50 Z" />
+        <path fill="#f4e5c2" d="M50 10 L70 50 L50 90 L30 50 Z" />
+        <path fill="#d4af37" d="M10 50 L50 30 L90 50 L50 70 Z" />
+        <path fill="none" stroke="#1a5f4a" stroke-width="2" d="M50 10 L90 50 L50 90 L10 50 Z M30 30 L70 70 M30 70 L70 30" />
+    </svg>
+    <svg class="ketupat" viewBox="0 0 100 100" width="60" height="60">
+        <path fill="#d4af37" d="M80 50 A40 40 0 1 1 50 10 A30 30 0 0 0 80 50 Z" />
+        <polygon fill="#f4e5c2" points="75,20 80,30 90,30 82,37 85,47 75,40 65,47 68,37 60,30 70,30" />
+    </svg>
+    <svg class="ketupat" viewBox="0 0 100 100" width="25" height="25">
+        <path fill="#f4e5c2" d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z" />
+    </svg>
+
+    <svg class="ketupat" viewBox="0 0 100 100" width="55" height="55">
+        <path fill="#2d8a6e" d="M50 10 L90 50 L50 90 L10 50 Z" />
+        <path fill="#f4e5c2" d="M50 10 L70 50 L50 90 L30 50 Z" />
+        <path fill="#d4af37" d="M10 50 L50 30 L90 50 L50 70 Z" />
+        <path fill="none" stroke="#1a5f4a" stroke-width="2" d="M50 10 L90 50 L50 90 L10 50 Z M30 30 L70 70 M30 70 L70 30" />
+    </svg>
+    <svg class="ketupat" viewBox="0 0 100 100" width="30" height="30">
+        <path fill="#f4e5c2" d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z" />
+    </svg>
+    <svg class="ketupat" viewBox="0 0 100 100" width="45" height="45">
+        <path fill="#f4e5c2" d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z" />
+    </svg>
+
+    <div class="container">
+        <div class="card">
+            <div class="islamic-border"></div>
+            
+            <div class="header">
+                <div class="moon">🌙</div>
+                <h1>Selamat Hari Raya</h1>
+                <div class="subtitle">Aidilfitri Mubarak</div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section" id="inputSection">
+                <p style="color: #666; margin-bottom: 20px; font-size: 1.1rem;">
+                    Masukkan Nama Anda
+                </p>
+                <div class="input-group">
+                    <input type="text" id="nameInput" placeholder="Your name here..." autocomplete="off">
+                </div>
+                <button onclick="generateMessage()">Buka Kad Raya ✨</button>
+            </div>
+
+            <!-- Message Section -->
+            <div class="message-section" id="messageSection">
+                <div class="special-badge" id="specialBadge" style="display: none;">
+                    ⭐ Mesej Istimewa ⭐
+                </div>
+                <div class="recipient-name" id="recipientName"></div>
+                <div class="decoration">✦ ✦ ✦</div>
+                <div class="personalized-message" id="personalizedMessage"></div>
+                <div class="footer" id="footerMessage">
+                    Maaf Zahir dan Batin
+                </div>
+                <button class="reset-btn" style="background: #1a5f4a; color: white;" onclick="downloadCard()">📸 Save as Image</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Special names database - Add your specialized messages here
+        const specialMessages = {
+            "luliy": {
+                message: "Kususun sepuluh jari, ampun maaf dipinta. Selama kita berkenalan, aku tahu banyak kali sudah ku sakiti hati, banyak kali sudah kugores perasaanmu tanpa ku sedari. Aku pohon maaf darimu.\n Lagi satu nak pinjam 100.",
+                badge: "Bestie✨"
+            },
+            "azel": {
+                message: "Maaf dipinta dariku padamu, atas apa-apa kesalahan yang pernah kulakukan. Terima kasih menjadi sahabat yang setia, selalu membantu dalam senang dan susahku.",
+                badge: "Bestie🩷"
+            },
+            "sebas": {
+                message: "Walau berbeza agama, walau kau tak puasa, aku tetap ingin menyusun sepuluh jari dan meminta maaf atas segala salah silap. Terima kasih selalu menghulurkan bantuan pada waktu susahku.",
+                badge: "Bestie✨"
+            },
+            "lemon": {
+                message: "Terima kasih sebab selalu layan aku jerit-jerit masa main game-game seram tu, and it makes me happy when you said you like playing those games with me, I thought you would hate how annoying I became when playing those games, but you patiently stay by my side each time. Aku jugak nak mintak maaf sebab aku tau kadang-kadang aku cakap benda yang kau tak suka, jadi aku harap kau boleh maafkan aku.",
+                badge: "Bestie🍋"
+            }
+        };
+
+        const defaultMessages = [
+            "Bakar lemang sambil berdiri,\nUntuk juadah di Aidilfitri;\nKu hantar kad ini pengganti diri,\nTanda ingatan tulus di hati.\n\nSelamat Hari Raya Aidilfitri! Semoga Syawal ini membawa seribu rahmat dan kegembiraan buat awak sekeluarga.",
+            
+            "Malam diterangi cahaya pelita,\nKetupat rendang jadi hidangan;\nAndai ada tersilap kata,\nMohon kemaafan jadi iringan.\n\nSelamat Hari Raya! Maaf Zahir dan Batin dari ku yang berjauhan.",
+            
+            "Segak bergaya di pagi hari,\nManis dan ayu siap berdandan;\nSaya menyusun sepuluh jari,\nSalah dan silap mohon dimaafkan.\n\nSemoga Syawal tahun ini lebih bermakna. Selamat Hari Raya!",
+            
+            "Ramadan telah berlalu, Raya menjelang tiba. Seikhlas hati menyusun sepuluh jari memohon ampun dan maaf atas segala salah dan silap. Selamat Hari Raya, Maaf Zahir dan Batin!",
+            
+            "Beraya sampai ke tengah hutan,\nDemi menziarah saudara saudari;\nSyawal menjelang tiba turutan,\nMaaf Zahir dan Batin tulus dari sanubari.\n\nSelamat Hari Raya Aidilfitri! Semoga dipanjangkan umur dan dimurahkan rezeki selalu!",
+            
+            "Baju kurung cantik berseri,\nSamping ditenun kemas di pinggang;\nAndai ada salah tak ku sedari,\nHarap dimaafkan jangan bertegang.\n\nSelamat menyambut Hari Lebaran. Semoga ceria sentiasa di samping keluarga tercinta!",
+            
+            "Gema takbir mulai kedengaran, tanda kemenangan setelah sebulan berpuasa. Dari kejauhan, aku ingin memohon kemaafan andai ada terkasar bahasa, tersilap bicara atau terguris rasa. Selamat Hari Raya!",
+            
+            "Kuih makmur kuih tart nenas,\nDihidang bersama ketupat palas;\nHubungan kita biarlah ikhlas,\nMaafkan saya dengan tuntas.\n\nSelamat Hari Raya! Makan tu beringat sikit, jangan sampai baju ketat!",
+            
+            "Sungai disusur sehari-hari,\nDalam gelap menangkap ikan;\nAku menyusun sepuluh jari,\nSalah dan silap mohon dimaafkan.\n\nSalam Aidilfitri! Halalkan makan minum, kosong-kosong ya."
+        ];
+
+        function generateMessage() {
+            const nameInput = document.getElementById('nameInput');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                nameInput.style.borderColor = '#e74c3c';
+                nameInput.placeholder = 'Please enter your name...';
+                setTimeout(() => {
+                    nameInput.style.borderColor = '#e0e0e0';
+                    nameInput.placeholder = 'Your name here...';
+                }, 2000);
+                return;
+            }
+
+            const normalizedName = name.toLowerCase();
+            const inputSection = document.getElementById('inputSection');
+            const messageSection = document.getElementById('messageSection');
+            const recipientName = document.getElementById('recipientName');
+            const personalizedMessage = document.getElementById('personalizedMessage');
+            const specialBadge = document.getElementById('specialBadge');
+
+            // Check for special message
+            let messageData;
+            if (specialMessages[normalizedName]) {
+                messageData = specialMessages[normalizedName];
+                specialBadge.textContent = `${messageData.badge}`;
+                specialBadge.style.display = 'inline-block';
+            } else {
+                // Random default message
+                const randomIndex = Math.floor(Math.random() * defaultMessages.length);
+                messageData = { message: defaultMessages[randomIndex] };
+                specialBadge.style.display = 'none';
+            }
+
+            // Set content
+            recipientName.textContent = name;
+            personalizedMessage.textContent = messageData.message;
+
+            const card = document.querySelector('.card');
+            
+            const bgMusic = document.getElementById('bgMusic');
+            if (bgMusic && bgMusic.paused) {
+                bgMusic.play().catch(e => console.log("Browser blocked autoplay"));
+            }
+
+            card.classList.add('is-flipping');
+
+            setTimeout(() => {
+                inputSection.classList.add('hidden');
+                messageSection.classList.add('visible');
+                
+                createConfetti();
+            }, 500);
+
+            setTimeout(() => {
+                card.classList.remove('is-flipping');
+            }, 1000);
+        }
+
+        function resetCard() {
+            const inputSection = document.getElementById('inputSection');
+            const messageSection = document.getElementById('messageSection');
+            const nameInput = document.getElementById('nameInput');
+
+            messageSection.classList.remove('visible');
+            
+            setTimeout(() => {
+                inputSection.classList.remove('hidden');
+                nameInput.value = '';
+                setTimeout(() => {
+                    inputSection.style.opacity = '1';
+                }, 50);
+            }, 300);
+        }
+
+        function createConfetti() {
+            const colors = ['#d4af37', '#1a5f4a', '#f4e5c2', '#ffffff', '#2d8a6e'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.opacity = Math.random();
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        // Enter key support
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateMessage();
+            }
+        });
+
+        // 1. Check for URL Parameters on Page Load
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const nameFromUrl = urlParams.get('to');
+            
+            if (nameFromUrl) {
+                document.getElementById('nameInput').value = decodeURIComponent(nameFromUrl);
+                // Add a tiny delay so the page loads before animating
+                setTimeout(generateMessage, 500); 
+            }
+        });
+
+        // 2. Play Audio in your existing generateMessage() function
+        // Find your generateMessage() function and add this right before the transition timeout:
+        const bgMusic = document.getElementById('bgMusic');
+        if (bgMusic.paused) {
+            bgMusic.play().catch(e => console.log("Browser blocked autoplay, user needs to click again."));
+        }
+
+        // 3. Add the Download Card Function
+        function downloadCard() {
+            const card = document.querySelector('.card');
+            const buttons = card.querySelectorAll('button');
+            const originalTransform = card.style.transform;
+            const originalBg = card.style.background;
+            
+            // 1. Freeze animations and hide buttons
+            card.classList.add('exporting');
+            buttons.forEach(b => b.style.display = 'none');
+            card.style.transform = 'none';
+            card.style.background = '#ffffff'; // Force solid white background for the picture
+
+            // 2. Add a tiny timeout to ensure the DOM applies the "freeze" before capturing
+            setTimeout(() => {
+                html2canvas(card, {
+                    scale: 2, // High resolution
+                    useCORS: true, // CRITICAL: Allows Google Fonts to render in the image
+                    backgroundColor: '#ffffff',
+                    logging: false
+                }).then(canvas => {
+                    // 3. Download the image
+                    const link = document.createElement('a');
+                    const recipient = document.getElementById('recipientName').textContent;
+                    link.download = `Kad_Raya_${recipient}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    
+                    // 4. Restore the card to its original state
+                    card.classList.remove('exporting');
+                    buttons.forEach(b => b.style.display = 'inline-block');
+                    card.style.transform = originalTransform;
+                    card.style.background = originalBg;
+                });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
